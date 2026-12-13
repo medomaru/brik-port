@@ -173,11 +173,7 @@
     $("#term-writeup-btn").addEventListener("click", () => openTerminal(`writeups ${w.id}`));
   }
 
-  function hydrateWriteups() {
-    const items = DATA.ctf.cryptoWriteups || [];
-    const list = $("#writeups-list");
-    if (!items.length || !list) return;
-
+  function renderWriteupsList(items, list) {
     list.innerHTML = items
       .map(
         (w, idx) => `
@@ -190,7 +186,7 @@
       >
         <div class="writeup-nav-card__top">
           <span class="project-code">${escapeHtml(w.code)}</span>
-          <span class="project-cat">${escapeHtml(w.difficulty)}</span>
+          <span class="project-cat">${escapeHtml(w.category || "CRYPTO")} · ${escapeHtml(w.difficulty)}</span>
         </div>
         <div class="writeup-nav-card__title">${escapeHtml(w.title)}</div>
         <div class="writeup-nav-card__tags">${escapeHtml(w.tags.join(" · "))}</div>
@@ -214,6 +210,50 @@
         renderWriteupReader(chosen);
       });
     });
+  }
+
+  function hydrateWriteups() {
+    const items = DATA.ctf.cryptoWriteups || [];
+    const list = $("#writeups-list");
+    const filtersEl = $("#writeup-filters");
+    if (!items.length || !list) return;
+
+    const categories = ["ALL", ...new Set(items.map((w) => w.category).filter(Boolean))];
+    if (filtersEl) {
+      filtersEl.innerHTML = categories
+        .map((cat, idx) => {
+          const count = cat === "ALL" ? items.length : items.filter((w) => w.category === cat).length;
+          return `
+            <button
+              type="button"
+              class="writeup-filter-btn ${idx === 0 ? "is-active" : ""}"
+              role="tab"
+              aria-selected="${idx === 0 ? "true" : "false"}"
+              data-filter-cat="${escapeHtml(cat)}"
+            >
+              ${escapeHtml(cat)} (${count})
+            </button>
+          `;
+        })
+        .join("");
+
+      $$(".writeup-filter-btn", filtersEl).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filterCat;
+          const filtered = cat === "ALL" ? items : items.filter((w) => w.category === cat);
+          if (!filtered.length) return;
+          $$(".writeup-filter-btn", filtersEl).forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderWriteupsList(filtered, list);
+        });
+      });
+    }
+
+    renderWriteupsList(items, list);
   }
 
   /* ------------------------------------------------------------------------
@@ -249,6 +289,24 @@
     `
       )
       .join("");
+
+    const tracksEl = $("#ctf-events-list");
+    if (tracksEl && Array.isArray(ctf.cryptoTracks)) {
+      tracksEl.innerHTML = ctf.cryptoTracks
+        .map(
+          (tr) => `
+        <article class="ctf-event-card">
+          <div class="ctf-event-card__top">
+            <span class="ctf-event-card__name">${escapeHtml(tr.name)}</span>
+            <span class="ctf-rank-tag">${escapeHtml(tr.tag)}</span>
+          </div>
+          <div class="ctf-event-card__meta">${escapeHtml(tr.meta)}</div>
+          <p class="ctf-event-card__note">${escapeHtml(tr.note)}</p>
+        </article>
+      `
+        )
+        .join("");
+    }
 
     // Competitive Programming
     const cp = DATA.competitiveProgramming;
@@ -326,9 +384,11 @@
 
     const handles = [
       { label: "GITHUB", url: p.links.github },
+      { label: "CRYPTOHACK", url: p.links.cryptohack },
       { label: "CTFTIME", url: p.links.ctftime },
       { label: "CODEFORCES", url: p.links.codeforces },
-      { label: "LINKEDIN", url: p.links.linkedin }
+      { label: "LINKEDIN", url: p.links.linkedin },
+      { label: "AURESOS ISO", url: DATA.auresOS.downloadUrl }
     ];
 
     $("#handles-grid").innerHTML = handles
@@ -467,10 +527,11 @@
           if (match) {
             appendTermLine(
               [
-                `[${match.code}] ${match.title} (${match.difficulty})`,
+                `[${match.code}] ${match.title} (${match.category || "CRYPTO"} · ${match.difficulty})`,
+                `TRACK: ${match.event}`,
                 `VULNERABILITY: ${match.vulnerability}`,
                 "",
-                ...match.mathWalkthrough
+                ...match.mathWalkthrough.map((step, i) => ` ${i + 1}. ${step}`)
               ].join("\n")
             );
           } else {
@@ -479,10 +540,10 @@
         } else {
           appendTermLine(
             [
-              "CTF CRYPTOGRAPHY WRITEUPS:",
-              ...list.map((w) => ` * [${w.code}] (${w.id}) ${w.title} — ${w.summary}`),
+              `CTF CRYPTOGRAPHY WRITEUPS (${list.length}):`,
+              ...list.map((w) => ` * [${w.code}] (${w.id}) ${w.title}`),
               "",
-              "Tip: run 'writeups <id>' (e.g. 'writeups rsa-hastad') to view walkthrough."
+              "Tip: run 'writeups <id>' (e.g. 'writeups aes-gcm-forbidden') to view walkthrough."
             ].join("\n")
           );
         }
@@ -498,6 +559,9 @@
             "",
             "CATEGORIES:",
             ...DATA.ctf.categoryBreakdown.map((c) => ` * ${c.name} — ${c.pct}%`),
+            "",
+            "CRYPTO FOCUS TRACKS:",
+            ...(DATA.ctf.cryptoTracks || []).map((t) => ` * [${t.tag}] ${t.name} (${t.meta})`),
             "",
             "Tip: run 'writeups' to read CTF cryptography writeups."
           ].join("\n")
