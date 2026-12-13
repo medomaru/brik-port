@@ -100,7 +100,7 @@
 
         <div class="hero-name-ribbon">
           <div class="hero-name-ribbon__kicker" id="hero-tagline">
-            KERNEL HARDENING // EXPLOIT DEV // COMPETITIVE ALGORITHMS
+            APPLIED CRYPTOGRAPHY // LINUX ENGINEERING // COMPETITIVE ALGORITHMS
           </div>
           <h1 class="hero-name-ribbon__title" id="hero-full-name">BRIK MOHAMED AMINE</h1>
         </div>
@@ -109,14 +109,14 @@
       <!-- Right HUD Stat Column -->
       <aside class="hero-right-hud">
         <div class="stat-card-block">
-          <div class="stat-kicker-red" id="hero-stat-label">AURES // SEC INDEX</div>
+          <div class="stat-kicker-red" id="hero-stat-label">CRYPTO // INDEX</div>
           <div class="stat-knockout-box">
             <div class="stat-knockout-num" id="hero-stat-value">0x03</div>
             <div class="stat-stars" id="hero-stars" aria-label="Skill rank 5 out of 6">★★★★★<span class="is-dim">★</span></div>
           </div>
           <div class="stat-sub-strip">
             <span id="hero-level">YR.03</span>
-            <span class="accent" id="hero-sub-meta">AURESOS // CTFS + CP</span>
+            <span class="accent" id="hero-sub-meta">CRYPTO CTFS // AURESOS + CP</span>
           </div>
         </div>
 
@@ -217,6 +217,8 @@
           <div class="ctf-mini-stats" id="ctf-mini-stats"></div>
 
           <div class="skill-bars" id="ctf-category-bars"></div>
+
+          <div class="ctf-events-list" id="ctf-events-list"></div>
         </div>
 
         <!-- Right Pane: Competitive Programming -->
@@ -232,11 +234,11 @@
           <div class="cp-hero-rating">
             <div class="cp-hero-rating__top">
               <span>PEAK / TARGET RATING</span>
-              <span id="cp-primary-lang">C++20 // RUST</span>
+              <span id="cp-primary-lang">C++20 // PYTHON 3</span>
             </div>
-            <div class="cp-hero-rating__val" id="cp-primary-rating">1650*</div>
+            <div class="cp-hero-rating__val" id="cp-primary-rating">1650</div>
             <div class="rail-meta" style="color: rgba(255,255,255,0.75);">
-              ALGORITHMIC PROBLEM SOLVING // TIMED CONTESTS // STRESS TESTING
+              ALGORITHMIC PROBLEM SOLVING // NUMBER THEORY // STRESS TESTING
             </div>
           </div>
 
@@ -257,11 +259,14 @@
           <span class="section-index">03</span>
           <h2 class="section-title" id="writeups-heading">WRITEUPS // CTF CRYPTOGRAPHY</h2>
         </div>
-        <span class="section-badge">RSA · AES · ECDSA · PRNG</span>
+        <span class="section-badge">RSA · AES-GCM · ECC · PRNG</span>
       </div>
 
       <div class="writeups-split">
-        <div class="writeups-list" id="writeups-list" role="tablist" aria-label="Cryptography writeups"></div>
+        <div class="writeups-sidebar">
+          <div class="writeup-filters" id="writeup-filters" role="tablist" aria-label="Filter cryptography writeups by category"></div>
+          <div class="writeups-cards" id="writeups-list" role="tablist" aria-label="Cryptography writeups"></div>
+        </div>
 
         <article class="writeup-reader" id="writeup-reader" aria-live="polite">
           <!-- Populated dynamically by app.js -->
@@ -283,22 +288,22 @@
     </section>
   </main>
 
-  <!-- SECTION 04: CONTACT, HANDLES & PGP BAR -->
+  <!-- FOOTER: CONTACT, HANDLES & PGP BAR -->
   <footer id="contact" class="contact-bar">
     <div class="contact-left">
-      <div class="contact-kicker" id="contact-availability">OPEN TO INTERNSHIPS &amp; RESEARCH COLLABS</div>
+      <div class="contact-kicker" id="contact-availability">OPEN TO INTERNSHIPS &amp; SECURITY RESEARCH COLLABS</div>
       <h2 class="contact-title">ESTABLISH ENCRYPTED / DIRECT CONTACT</h2>
       <p class="rail-meta" style="color: rgba(255,255,255,0.75); max-width: 55ch;">
-        3rd-year cybersecurity student available for security engineering internships, Linux/OS tooling projects, and CTF team collaborations.
+        3rd-year cybersecurity student available for security engineering internships, applied cryptography &amp; Linux tooling projects, and CTF team collaborations.
       </p>
 
       <div class="pgp-box">
-        <span><strong>EMAIL:</strong> <span id="contact-email">amine.brik@example.com</span></span>
+        <span><strong>EMAIL:</strong> <span id="contact-email">contact@aures-os.org</span></span>
         <button type="button" class="copy-chip" id="copy-email-btn">COPY EMAIL</button>
       </div>
 
       <div class="pgp-box">
-        <span><strong>PGP:</strong> <span id="contact-pgp">4F9A 8C12 ...</span></span>
+        <span><strong>PGP:</strong> <span id="contact-pgp">9D42 1F8E C07A 5B31 6E24  A819 3C0F 74B2 E195 0A6D</span></span>
         <button type="button" class="copy-chip" id="copy-pgp-btn">COPY FINGERPRINT</button>
       </div>
     </div>
@@ -345,7 +350,7 @@
           type="text"
           id="terminal-input"
           class="terminal-input"
-          placeholder="Type 'help', 'neofetch', 'aures', 'ctf', 'cp'..."
+          placeholder="Type 'help', 'neofetch', 'aures', 'ctf', 'writeups', 'cp'..."
           aria-label="Terminal command input"
         />
       </form>
