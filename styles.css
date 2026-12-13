@@ -2185,7 +2185,7 @@ button {
    ========================================================================== */
 .contact-bar {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1fr;
   background-color: var(--black);
   background-image: var(--ink-grain);
   background-size: 6px 6px;
@@ -2194,7 +2194,6 @@ button {
 
 .contact-left {
   padding: 2rem 1.5rem;
-  border-right: 1.5px dashed rgba(255, 255, 255, 0.25);
 }
 
 .contact-kicker {
@@ -2532,10 +2531,6 @@ button {
     bottom: 0;
     width: auto;
     height: 2.5px;
-  }
-  .contact-left {
-    border-right: 0;
-    border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
   }
   .edu-grid {
     grid-template-columns: 1fr;

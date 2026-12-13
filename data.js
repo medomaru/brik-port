@@ -23,7 +23,7 @@ window.PORTFOLIO_DATA = {
     bio: "Third-year cybersecurity undergraduate focused on CTF cryptography (RSA, AES modes, elliptic curves, PRNGs, lattices), Linux systems engineering, and algorithmic problem solving. Creator of AuresOS and active CTF contender.",
     availability: "OPEN TO INTERNSHIPS & SECURITY RESEARCH COLLABS",
     links: {
-      email: "contact@aures-os.org",
+      email: "brikmohamed3105@gmail.com",
       github: "https://github.com/medomaru",
       cryptohack: "https://cryptohack.org/",
       ctftime: "https://ctftime.org/",
@@ -451,11 +451,11 @@ print("Next predicted 32-bit token:", hex(cloned.getrandbits(32)))`
       details: "Core coursework: Applied Cryptography, Operating Systems Internals, Network Security, Compiler Design, Algorithms & Data Structures, System Administration."
     },
     {
-      period: "2025 — 2026",
-      type: "CTF / LABS",
-      title: "Applied Cryptography & Offensive Security Practice",
-      org: "CryptoHack · CTFtime · Hack The Box",
-      details: "Continuous problem-solving across asymmetric RSA/ECC attacks, symmetric block-cipher modes, PRNG state recovery, and Linux/binary exploitation."
+      period: "2026 — PRESENT",
+      type: "CERT / ONGOING",
+      title: "Cisco Certified Network Associate (CCNA)",
+      org: "Cisco · Online Course · CCNA 200-301",
+      details: "Currently studying online: network fundamentals, switching and VLANs, IP routing, IP services, security fundamentals, and network automation."
     },
     {
       period: "2024 — 2025",

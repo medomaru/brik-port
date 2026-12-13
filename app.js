@@ -377,30 +377,8 @@
     const p = DATA.profile;
     $("#contact-availability").textContent = p.availability;
     $("#contact-email").textContent = p.links.email;
-    $("#contact-pgp").textContent = p.pgpFingerprint;
 
     $("#copy-email-btn").addEventListener("click", () => copyText(p.links.email, "EMAIL"));
-    $("#copy-pgp-btn").addEventListener("click", () => copyText(p.pgpFingerprint, "PGP FINGERPRINT"));
-
-    const handles = [
-      { label: "GITHUB", url: p.links.github },
-      { label: "CRYPTOHACK", url: p.links.cryptohack },
-      { label: "CTFTIME", url: p.links.ctftime },
-      { label: "CODEFORCES", url: p.links.codeforces },
-      { label: "LINKEDIN", url: p.links.linkedin },
-      { label: "AURESOS ISO", url: DATA.auresOS.downloadUrl }
-    ];
-
-    $("#handles-grid").innerHTML = handles
-      .map(
-        (h) => `
-      <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="handle-link">
-        <span>${escapeHtml(h.label)}</span>
-        <span>↗</span>
-      </a>
-    `
-      )
-      .join("");
   }
 
   /* ------------------------------------------------------------------------
