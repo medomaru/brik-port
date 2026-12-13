@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIK Mohamed Amine — Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of BRIK Mohamed Amine, third-year cybersecurity student, creator of AuresOS, CTF player, and competitive programmer." />
+
+  <!-- Editorial Zine Fonts (with strong system fallbacks in styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- SVG INK FILTERS & BRUSH TEXTURES (kept non-display:none so filter:url() works across browsers) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <!-- Crisp organic ink-nib edge wobble for buttons, badges, and progress bars -->
+      <filter id="ink-bleed" x="-8%" y="-12%" width="116%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.08" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Heavy brush-stroke displacement for hero slabs, ribbons, and knockout blocks -->
+      <filter id="ink-heavy" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028 0.055" numOctaves="4" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Fine inked hairline rule displacement -->
+      <filter id="ink-line" x="-4%" y="-50%" width="108%" height="200%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.25" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- TOP HUD HEADER -->
+  <header class="hud-header">
+    <a href="#overview" class="brand-stamp" aria-label="BRIK Mohamed Amine Home">
+      <span class="brand-stamp__micro">SEC // 03</span>
+      <span class="brand-stamp__box">BRIK</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Primary sections">
+      <a class="hud-tab is-active" href="#overview" data-nav="overview">OVERVIEW</a>
+      <a class="hud-tab" href="#aures-os" data-nav="aures-os">PROJECT // AURES-OS</a>
+      <a class="hud-tab" href="#arena" data-nav="arena">CTF &amp; COMP. PROG</a>
+      <a class="hud-tab" href="#writeups" data-nav="writeups">CRYPTO WRITEUPS</a>
+      <a class="hud-tab" href="#education" data-nav="education">CERTS &amp; EDU</a>
+      <a class="hud-tab" href="#contact" data-nav="contact">CONTACT &amp; PGP</a>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" class="terminal-trigger" id="open-terminal-btn" aria-haspopup="dialog" aria-controls="terminal-drawer">
+        <span>&gt;_ TERMINAL</span>
+        <span class="terminal-trigger__kbd">~</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO EDITORIAL STAGE -->
+    <section id="overview" class="hero-stage" aria-label="Introduction">
+      <!-- Left Rail -->
+      <aside class="hero-left-rail">
+        <div class="rail-status">
+          <span class="rail-pill" id="hero-role-pill">3RD YEAR // CYBERSEC</span>
+          <div class="rail-meta" id="hero-location-meta">ALGERIA // UTC+1<br />STATUS: ACTIVE</div>
+        </div>
+
+        <div class="vertical-tagline" id="hero-vertical-tagline">
+          LINUX ARCHITECT // CTF PLAYER // PROBLEM SOLVER
+        </div>
+
+        <nav class="side-menu" aria-label="Quick section index">
+          <a href="#overview" class="side-menu__item is-active" data-nav="overview">01 // OVERVIEW</a>
+          <a href="#aures-os" class="side-menu__item" data-nav="aures-os">02 // AURES-OS</a>
+          <a href="#arena" class="side-menu__item" data-nav="arena">03 // CTF &amp; CP</a>
+          <a href="#writeups" class="side-menu__item" data-nav="writeups">04 // CRYPTO WRITEUPS</a>
+          <a href="#education" class="side-menu__item" data-nav="education">05 // EDUCATION</a>
+          <a href="#contact" class="side-menu__item" data-nav="contact">06 // CONTACT</a>
+        </nav>
+      </aside>
+
+      <!-- Centerpiece Artwork & Editorial Type -->
+      <div class="hero-canvas">
+        <div class="crimson-slab" aria-hidden="true"></div>
+        <div class="crimson-slab-lower" aria-hidden="true"></div>
+        <div class="black-grunge-slab" aria-hidden="true"></div>
+        <div class="hero-halftone-patch halftone-bg" aria-hidden="true"></div>
+
+        <div class="hero-code-overlay" aria-hidden="true">
+          <span class="hero-code-serif" id="hero-code-id">CS1</span>
+          <span class="hero-code-sans" id="hero-short-handle">BRIK MOHAMED AMINE</span>
+        </div>
+
+        <div class="hero-name-ribbon">
+          <div class="hero-name-ribbon__kicker" id="hero-tagline">
+            KERNEL HARDENING // EXPLOIT DEV // COMPETITIVE ALGORITHMS
+          </div>
+          <h1 class="hero-name-ribbon__title" id="hero-full-name">BRIK MOHAMED AMINE</h1>
+        </div>
+      </div>
+
+      <!-- Right HUD Stat Column -->
+      <aside class="hero-right-hud">
+        <div class="stat-card-block">
+          <div class="stat-kicker-red" id="hero-stat-label">AURES // SEC INDEX</div>
+          <div class="stat-knockout-box">
+            <div class="stat-knockout-num" id="hero-stat-value">0x03</div>
+            <div class="stat-stars" id="hero-stars" aria-label="Skill rank 5 out of 6">★★★★★<span class="is-dim">★</span></div>
+          </div>
+          <div class="stat-sub-strip">
+            <span id="hero-level">YR.03</span>
+            <span class="accent" id="hero-sub-meta">AURESOS // CTFS + CP</span>
+          </div>
+        </div>
+
+        <div class="hero-bio-box">
+          <div class="hero-bio-box__label">// DOSSIER BRIEF</div>
+          <p id="hero-bio-text"></p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#aures-os" class="btn-brutal btn-brutal--red">EXPLORE AURESOS</a>
+          <button type="button" class="btn-brutal btn-brutal--white" id="hero-terminal-btn">&gt;_ LAUNCH HUD</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 01: PROJECT — AURES-OS -->
+    <section id="aures-os" class="zine-section" aria-labelledby="projects-heading">
+      <div class="section-header-bar">
+        <div class="section-title-group">
+          <span class="section-index">01</span>
+          <h2 class="section-title" id="projects-heading">PROJECT // AURES-OS</h2>
+        </div>
+        <span class="section-badge">LINUX DISTRIBUTION</span>
+      </div>
+
+      <!-- Flagship AuresOS Split Spotlight -->
+      <div class="aures-spotlight">
+        <div class="aures-main">
+          <div class="aures-banner" id="aures-status-banner">FEATURED DISTRO // ACTIVE DEVELOPMENT</div>
+          <div class="aures-title-row">
+            <h3 class="aures-title" id="aures-title">AURES-OS</h3>
+            <span class="aures-version" id="aures-version">v0.9.4-rolling</span>
+          </div>
+          <p class="aures-tagline" id="aures-tagline"></p>
+
+          <div class="aures-tabs" role="tablist" aria-label="AuresOS Details">
+            <button type="button" class="aures-tab-btn is-active" role="tab" aria-selected="true" data-aures-tab="overview">
+              [01] OVERVIEW
+            </button>
+            <button type="button" class="aures-tab-btn" role="tab" aria-selected="false" data-aures-tab="specs">
+              [02] SYSTEM SPECS
+            </button>
+            <button type="button" class="aures-tab-btn" role="tab" aria-selected="false" data-aures-tab="packages">
+              [03] ON THE ISO
+            </button>
+          </div>
+
+          <div class="aures-panel" id="aures-panel" role="tabpanel"></div>
+
+          <div class="aures-actions">
+            <button type="button" class="btn-outline-brutal btn-outline-brutal--solid" id="inspect-aures-btn">
+              &gt;_ INSPECT AURESOS IN TERMINAL
+            </button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-brutal" id="aures-repo-link">
+              DOWNLOAD AMD64 ISO ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Dark Terminal Neofetch Preview -->
+        <div class="aures-preview-pane">
+          <div class="aures-preview-pane__header">
+            <span><span class="dot-crimson"></span>brik@aures-os:~# neofetch</span>
+            <span id="aures-arch-badge">AMD64 // UBUNTU-BASED</span>
+          </div>
+
+          <pre class="aures-ascii" id="aures-ascii-art" aria-label="AuresOS terminal system summary"></pre>
+
+          <div class="aures-preview-footer">
+            <span>FOR: CS · DEV · CYBERSECURITY</span>
+            <span>UBUNTU + KDE PLASMA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CTF & COMPETITIVE PROGRAMMING -->
+    <section id="arena" class="zine-section" aria-labelledby="arena-heading">
+      <div class="section-header-bar">
+        <div class="section-title-group">
+          <span class="section-index">02</span>
+          <h2 class="section-title" id="arena-heading">ARENA // CTF OPERATIONS &amp; COMPETITIVE PROGRAMMING</h2>
+        </div>
+        <span class="section-badge">OFFENSIVE SECURITY + ALGORITHMS</span>
+      </div>
+
+      <div class="arena-split">
+        <!-- Left Pane: CTFs -->
+        <div class="arena-pane arena-pane--left">
+          <div class="arena-header">
+            <div>
+              <h3 class="arena-title">CAPTURE THE FLAG</h3>
+              <div class="arena-sub" id="ctf-team-name">TEAM // AURES_SEC</div>
+            </div>
+            <button type="button" class="btn-outline-brutal" id="ctf-terminal-btn">&gt;_ CTF LOG</button>
+          </div>
+
+          <div class="ctf-mini-stats" id="ctf-mini-stats"></div>
+
+          <div class="skill-bars" id="ctf-category-bars"></div>
+        </div>
+
+        <!-- Right Pane: Competitive Programming -->
+        <div class="arena-pane">
+          <div class="arena-header">
+            <div>
+              <h3 class="arena-title">COMPETITIVE PROGRAMMING</h3>
+              <div class="arena-sub" id="cp-handle">HANDLE // brik_amine</div>
+            </div>
+            <button type="button" class="btn-outline-brutal" id="cp-terminal-btn">&gt;_ CP STATS</button>
+          </div>
+
+          <div class="cp-hero-rating">
+            <div class="cp-hero-rating__top">
+              <span>PEAK / TARGET RATING</span>
+              <span id="cp-primary-lang">C++20 // RUST</span>
+            </div>
+            <div class="cp-hero-rating__val" id="cp-primary-rating">1650*</div>
+            <div class="rail-meta" style="color: rgba(255,255,255,0.75);">
+              ALGORITHMIC PROBLEM SOLVING // TIMED CONTESTS // STRESS TESTING
+            </div>
+          </div>
+
+          <div class="cp-platforms" id="cp-platforms"></div>
+
+          <div class="cp-strengths-box">
+            <h4>// CORE ALGORITHMIC DOMAINS</h4>
+            <ul id="cp-strengths-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CTF CRYPTOGRAPHY WRITEUPS -->
+    <section id="writeups" class="zine-section" aria-labelledby="writeups-heading">
+      <div class="section-header-bar">
+        <div class="section-title-group">
+          <span class="section-index">03</span>
+          <h2 class="section-title" id="writeups-heading">WRITEUPS // CTF CRYPTOGRAPHY</h2>
+        </div>
+        <span class="section-badge">RSA · AES · ECDSA · PRNG</span>
+      </div>
+
+      <div class="writeups-split">
+        <div class="writeups-list" id="writeups-list" role="tablist" aria-label="Cryptography writeups"></div>
+
+        <article class="writeup-reader" id="writeup-reader" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CERTIFICATIONS & EDUCATION LOG -->
+    <section id="education" class="zine-section" aria-labelledby="edu-heading">
+      <div class="section-header-bar">
+        <div class="section-title-group">
+          <span class="section-index">04</span>
+          <h2 class="section-title" id="edu-heading">DOSSIER // EDUCATION &amp; CERTIFICATIONS</h2>
+        </div>
+        <span class="section-badge">3RD YEAR CYBERSECURITY TRACK</span>
+      </div>
+
+      <div class="edu-grid" id="edu-grid"></div>
+    </section>
+  </main>
+
+  <!-- SECTION 04: CONTACT, HANDLES & PGP BAR -->
+  <footer id="contact" class="contact-bar">
+    <div class="contact-left">
+      <div class="contact-kicker" id="contact-availability">OPEN TO INTERNSHIPS &amp; RESEARCH COLLABS</div>
+      <h2 class="contact-title">ESTABLISH ENCRYPTED / DIRECT CONTACT</h2>
+      <p class="rail-meta" style="color: rgba(255,255,255,0.75); max-width: 55ch;">
+        3rd-year cybersecurity student available for security engineering internships, Linux/OS tooling projects, and CTF team collaborations.
+      </p>
+
+      <div class="pgp-box">
+        <span><strong>EMAIL:</strong> <span id="contact-email">amine.brik@example.com</span></span>
+        <button type="button" class="copy-chip" id="copy-email-btn">COPY EMAIL</button>
+      </div>
+
+      <div class="pgp-box">
+        <span><strong>PGP:</strong> <span id="contact-pgp">4F9A 8C12 ...</span></span>
+        <button type="button" class="copy-chip" id="copy-pgp-btn">COPY FINGERPRINT</button>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div>
+        <div class="contact-kicker" style="margin-bottom: 0.75rem;">// NETWORK HANDLES</div>
+        <div class="handles-grid" id="handles-grid"></div>
+      </div>
+
+      <div class="footer-bottom-note">
+        <span>BRIK MOHAMED AMINE // CYBERSECURITY PORTFOLIO</span>
+        <span>TIP: PRESS <strong>~</strong> OR <strong>CTRL+K</strong> FOR TERMINAL HUD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE TERMINAL DRAWER -->
+  <div class="terminal-drawer" id="terminal-drawer" role="dialog" aria-modal="true" aria-labelledby="terminal-title">
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <span id="terminal-title">&gt;_ BRIK-SH // PORTFOLIO INTERACTIVE HUD</span>
+        <button type="button" class="terminal-close" id="close-terminal-btn">[ESC] CLOSE</button>
+      </div>
+
+      <div class="terminal-chips" aria-label="Quick terminal commands">
+        <button type="button" class="term-chip" data-cmd="help">help</button>
+        <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+        <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+        <button type="button" class="term-chip" data-cmd="aures">aures</button>
+        <button type="button" class="term-chip" data-cmd="ctf">ctf</button>
+        <button type="button" class="term-chip" data-cmd="writeups">writeups</button>
+        <button type="button" class="term-chip" data-cmd="cp">cp</button>
+        <button type="button" class="term-chip" data-cmd="edu">edu</button>
+        <button type="button" class="term-chip" data-cmd="pgp">pgp</button>
+        <button type="button" class="term-chip" data-cmd="clear">clear</button>
+      </div>
+
+      <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+
+      <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+        <span class="terminal-prompt">amine@brik-sec:~$</span>
+        <input
+          type="text"
+          id="terminal-input"
+          class="terminal-input"
+          placeholder="Type 'help', 'neofetch', 'aures', 'ctf', 'cp'..."
+          aria-label="Terminal command input"
+        />
+      </form>
+    </div>
+  </div>
+
+  <!-- COPY TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">COPIED TO CLIPBOARD</div>
+</body>
+</html>
