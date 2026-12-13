@@ -611,7 +611,6 @@
   function setupTerminal() {
     $("#open-terminal-btn").addEventListener("click", () => openTerminal());
     $("#hero-terminal-btn").addEventListener("click", () => openTerminal("neofetch"));
-    $("#inspect-aures-btn").addEventListener("click", () => openTerminal("aures"));
     $("#ctf-terminal-btn").addEventListener("click", () => openTerminal("ctf"));
     $("#cp-terminal-btn").addEventListener("click", () => openTerminal("cp"));
     $("#close-terminal-btn").addEventListener("click", closeTerminal);

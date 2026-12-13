@@ -72,7 +72,7 @@ window.PORTFOLIO_DATA = {
       { pkg: "hashcat", role: "GPU/CPU hash auditing" },
       { pkg: "burpsuite", role: "Web security testing" }
     ],
-    downloadUrl: "https://drive.google.com/file/d/1iwnYnCapFCP_I1RzPsqSzYVkhU11pOKN/view?usp=sharing"
+    downloadUrl: "https://medomaru.github.io/auresos/"
   },
 
   ctf: {

@@ -1,0 +1,47 @@
+--- a/index.html
++++ b/index.html
+@@ -126,7 +126,7 @@
+         </div>
+ 
+         <div class="hero-cta-row">
+-          <a href="#aures-os" class="btn-brutal btn-brutal--red">EXPLORE AURESOS</a>
++          <a href="https://medomaru.github.io/auresos/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-brutal--red">EXPLORE AURESOS</a>
+           <button type="button" class="btn-brutal btn-brutal--white" id="hero-terminal-btn">&gt;_ LAUNCH HUD</button>
+         </div>
+       </aside>
+@@ -167,10 +167,10 @@
+           <div class="aures-panel" id="aures-panel" role="tabpanel"></div>
+ 
+           <div class="aures-actions">
+-            <button type="button" class="btn-outline-brutal btn-outline-brutal--solid" id="inspect-aures-btn">
+-              &gt;_ INSPECT AURESOS IN TERMINAL
+-            </button>
+-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-brutal" id="aures-repo-link">
++            <a href="https://medomaru.github.io/auresos/" target="_blank" rel="noopener noreferrer" class="btn-outline-brutal btn-outline-brutal--solid">
++              VISIT AURESOS SITE ↗
++            </a>
++            <a href="https://medomaru.github.io/auresos/" target="_blank" rel="noopener noreferrer" class="btn-outline-brutal" id="aures-repo-link">
+               DOWNLOAD AMD64 ISO ↗
+             </a>
+           </div>
+--- a/app.js
++++ b/app.js
+@@ -611,7 +611,6 @@
+   function setupTerminal() {
+     $("#open-terminal-btn").addEventListener("click", () => openTerminal());
+     $("#hero-terminal-btn").addEventListener("click", () => openTerminal("neofetch"));
+-    $("#inspect-aures-btn").addEventListener("click", () => openTerminal("aures"));
+     $("#ctf-terminal-btn").addEventListener("click", () => openTerminal("ctf"));
+     $("#cp-terminal-btn").addEventListener("click", () => openTerminal("cp"));
+     $("#close-terminal-btn").addEventListener("click", closeTerminal);
+--- a/data.js
++++ b/data.js
+@@ -72,7 +72,7 @@
+       { pkg: "hashcat", role: "GPU/CPU hash auditing" },
+       { pkg: "burpsuite", role: "Web security testing" }
+     ],
+-    downloadUrl: "https://drive.google.com/file/d/1iwnYnCapFCP_I1RzPsqSzYVkhU11pOKN/view?usp=sharing"
++    downloadUrl: "https://medomaru.github.io/auresos/"
+   },
+ 
+   ctf: {
