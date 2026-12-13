@@ -1,17 +1,6 @@
 /**
  * BRIK MOHAMED AMINE — PORTFOLIO DATA CONFIGURATION
  * -------------------------------------------------------------------------
- * Edit this single file to update all projects, AuresOS specs, CTF events,
- * competitive programming stats, certifications, education, and links.
- * Entries marked [PLACEHOLDER] contain realistic starter data you can swap.
- */
-
-window.PORTFOLIO_DATA = {
-  profile: {
-    name: "BRIK MOHAMED AMINE",
-    sho/**
- * BRIK MOHAMED AMINE — PORTFOLIO DATA CONFIGURATION
- * -------------------------------------------------------------------------
  * Single source of truth for profile metadata, AuresOS specs, CTF operations,
  * cryptography writeups, competitive programming stats, and education log.
  */
