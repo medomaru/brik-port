@@ -8,8 +8,8 @@
 window.PORTFOLIO_DATA = {
   profile: {
     name: "BRIK MOHAMED AMINE",
-    shortHandle: "BRIK",
-    codeId: "S03",
+    shortHandle: "BRIK MOHAMED AMINE",
+    codeId: "CS1",
     role: "3RD YEAR CYBERSECURITY STUDENT",
     tagline: "APPLIED CRYPTOGRAPHY // LINUX ENGINEERING // COMPETITIVE ALGORITHMS",
     verticalBanner: "CRYPTO CTF PLAYER // LINUX ARCHITECT // PROBLEM SOLVER",
